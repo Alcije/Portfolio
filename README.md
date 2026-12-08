@@ -1,13 +1,13 @@
 # Alice P. — Portfolio
 
-A lightweight static portfolio by Alice P., a 42 Paris student interested in technology and international business.
+A lightweight static portfolio by Alice P., a student developer at 42 Paris with international experience and an interest in management.
 
 ## Pages
 
 - Home
 - Projects
 - About
-- Business & leadership (including an interactive fictional retail stock scenario)
+- Business & management interests (including a separate AI-assisted inventory demonstration with fictional data, not a personal project or company case study)
 
 The site links directly to the public GitHub profile and repositories. There is no contact form and no public email address.
 

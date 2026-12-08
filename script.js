@@ -165,7 +165,7 @@
         setText('case-advice', 'Check the forecast before committing to additional stock. Coverage cannot be calculated when expected demand is zero.');
       } else if (shortage > 0) {
         setText('case-status', 'Potential stock shortage');
-        setText('case-advice', `Review whether ${shortage} additional units can be supplied before demand occurs. Check delivery timing and availability by size before making a decision.`);
+        setText('case-advice', `Review whether ${shortage} additional units can be supplied before demand occurs. Check delivery timing and availability by product before making a decision.`);
       } else if (remaining > 0) {
         setText('case-status', 'Demand covered with stock remaining');
         setText('case-advice', `An estimated ${remaining} units would remain. Review demand variability, storage and replenishment needs before changing the delivery plan.`);
