@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; child-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; child-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; script-src-attr 'none'; style-src-attr 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="description" content="Public projects by Alice P., including NekoTrip, embedded systems experiments and work completed at 42 Paris.">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
   <title>Projects | Alice P.</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=5" integrity="sha384-oMsx2NAifMS1ySza1i4QwEUjSZeYJrPk7c3TFgz8NbfkovKkgOCDjcIPAE3OMfCe">
+  <script src="security.js?v=5" integrity="sha384-98DtXyVvKOLrmdnp2f2fxw+8Y6WhkqpSPSexh53WOKi90TVh8PJn5NxDFdMKKpwd" defer></script>
+  <script src="script.js?v=5" integrity="sha384-2uEzzxN6MKDpLImq0GY4XwpBvDc3wPkWQYzKV7rXgyltm8vt57ALaQGu5P/cnvRk" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -19,7 +20,7 @@
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="projects.html">Projects</a></li>
-        <li><a href="about.html">About</a></li><li><a href="business.html">Business interests</a></li>
+        <li><a href="about.html">About</a></li><li><a href="business.html">Global business</a></li>
         <li><a href="https://github.com/Alcije" target="_blank" rel="noopener noreferrer external">GitHub</a></li>
       </ul>
       <div class="nav-controls">
@@ -31,7 +32,7 @@
       </div>
     </nav>
     <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden>
-      <a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="business.html">Business interests</a><a href="https://github.com/Alcije" target="_blank" rel="noopener noreferrer external">GitHub</a>
+      <a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="business.html">Global business</a><a href="https://github.com/Alcije" target="_blank" rel="noopener noreferrer external">GitHub</a>
     </nav>
   </header>
 
@@ -98,11 +99,11 @@
       </article>
     </section>
     <section class="section global-preview reveal" aria-labelledby="demo-title">
-      <div class="global-intro"><p class="eyebrow">Portfolio demonstration · Separate from my projects</p><h2 id="demo-title">Inventory and demand simulator</h2><p>An interactive, AI-assisted example using fictional data to illustrate an inventory planning problem. It is not presented as my independently developed project or as professional experience.</p><a class="text-link" href="business.html#retail-case">Explore the demonstration <span aria-hidden="true">→</span></a></div>
-      <div class="global-facts"><div><span class="fact-label">Example inputs</span><strong>Stock, delivery and demand</strong></div><div><span class="fact-label">Example outputs</span><strong>Coverage, shortage and surplus</strong></div></div>
+      <div class="global-intro"><p class="eyebrow">Separate educational demonstrations</p><h2 id="demo-title">Global Business &amp; Technology</h2><p>Four interactive AI-assisted prototypes explore market comparison, customer feedback, international team coordination and inventory planning. They are not presented as independently developed projects or professional experience.</p><a class="text-link" href="business.html#business-tools">Explore the learning lab →</a></div>
+      <div class="global-facts"><div><span class="fact-label">Data</span><strong>Public indicators &amp; fictional scenarios</strong></div><div><span class="fact-label">Methods</span><strong>Transparent calculations and rules</strong></div></div>
     </section>
   </main>
 
-  <footer><div class="container footer-inner"><div><strong>Alice P.</strong><p>Student developer at 42 Paris.</p></div><div class="footer-links"><a href="about.html">About</a><a href="business.html">Business interests</a><a href="https://github.com/Alcije" target="_blank" rel="noopener noreferrer external">GitHub</a></div><p>© <span data-year>2026</span> Alice P.</p></div></footer>
+  <footer><div class="container footer-inner"><div><strong>Alice P.</strong><p>Student developer at 42 Paris.</p></div><div class="footer-links"><a href="about.html">About</a><a href="business.html">Global business</a><a href="https://github.com/Alcije" target="_blank" rel="noopener noreferrer external">GitHub</a></div><p>© <span data-year>2026</span> Alice P.</p></div></footer>
 </body>
 </html>

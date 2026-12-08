@@ -1,0 +1,14 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const C=require('../lab-core.js');
+const S=require('../security.js');
+for(const link of ['index.html','business.html#business-tools','#main-content','https://github.com/Alcije/NekoTrip','https://data.worldbank.org/?locations=SG']) test(`allow ${link}`,()=>assert.equal(S.isAllowedLink(link),true));
+for(const link of ['javascript:alert(1)','data:text/html,test','//evil.invalid','https://github.com/AlcijeFake','https://github.com@evil.invalid/Alcije','https://github.com/Alcije/../other','https://github.com/Alcije%2fother','https://github.com/Alcije?redirect=evil','http://github.com/Alcije','../index.html','index.html\n',' #main-content','https://data.worldbank.org.evil.invalid/','https://github.com/Alcije\n',null]) test(`reject unsafe URL ${JSON.stringify(link)}`,()=>assert.equal(S.isAllowedLink(link),false));
+for(const value of ['=1+1','+1','-1','@SUM(1)','\ttext','\rtext','\ntext','   =1','\u200b=1','＝1','＋1','－1','＠1','\uFEFF@x']) test(`CSV protection ${JSON.stringify(value)}`,()=>assert.equal(C.csv([[value]]),'"\''+value+'"'));
+test('CSV escaping and numeric preservation',()=>assert.equal(C.csv([['a",b',-5,0,'hello']]),'"a"",b","-5","0","hello"'));
+test('reject oversized review and invalid type',()=>{assert.throws(()=>C.classify('x'.repeat(501)));assert.throws(()=>C.classify(null));});
+test('markup remains literal in classification',()=>{const v='<img src=x onerror=alert(1)>';assert.equal(C.classify('en | '+v).review,v);});
+test('reject invalid city, duplicate cities and oversized holiday list',()=>{for(const cities of [[{name:'Paris',zone:'invalid'}],[C.cities[0],C.cities[0]],[]]) assert.throws(()=>C.slots('2026-12-08',cities,60,9,18,new Set()));assert.throws(()=>C.slots('2026-12-08',C.cities,60,9,18,new Set(Array.from({length:201},(_,i)=>i))));});
+test('reject date outside UI range and wrong types',()=>{for(const d of ['1999-12-31','2100-01-01','2026-02-29',null,42]) assert.equal(C.validDate(d),false);});
+test('reject invalid numeric values',()=>{for(const n of [NaN,Infinity,-1,100001,0.5,'1'])assert.throws(()=>C.inventory({stock:n,delivery:0,demand:1},0,0,0));assert.throws(()=>C.inventory(null,0,0,0));});

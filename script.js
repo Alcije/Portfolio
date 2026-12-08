@@ -1,20 +1,13 @@
 (() => {
   'use strict';
 
-  // Frame-busting fallback for static hosts (such as GitHub Pages) that do not serve frame-ancestors/X-Frame-Options headers.
-  if (window.location.protocol === 'https:' && window.top !== window.self) {
+  // Best-effort fallback; response headers are the authoritative framing defense.
+  if (window.top !== window.self) {
     document.documentElement.replaceChildren();
-    try {
-      window.top.location.replace(window.self.location.href);
-    } catch {
-      // Cross-origin ancestor blocked top navigation; emptied DOM prevents clickjacking.
-    }
     return;
   }
 
-  const ALLOWED_PAGES = new Set(['index.html', 'projects.html', 'about.html', 'business.html']);
-  const ALLOWED_EXTERNAL_ORIGIN = 'https://github.com';
-  const ALLOWED_EXTERNAL_PREFIX = '/Alcije';
+  const ALLOWED_PAGES = new Set(['index.html', 'projects.html', 'about.html', 'business.html', 'markets.html', 'feedback.html', 'teams.html', 'inventory.html']);
   const THEME_STORAGE_KEY = 'portfolio-theme';
   const ALLOWED_THEMES = new Set(['light', 'dark']);
 
@@ -69,23 +62,15 @@
     });
   }
 
-  // Defense-in-depth validation for external links.
+  // All navigation targets are checked, not just links opening new tabs.
   document.querySelectorAll('a[href]').forEach((link) => {
-    const rawHref = link.getAttribute('href') || '';
-    if (link.getAttribute('target') === '_blank') {
-      try {
-        const parsed = new URL(rawHref, window.location.href);
-        if (
-          parsed.origin !== ALLOWED_EXTERNAL_ORIGIN ||
-          !parsed.pathname.startsWith(ALLOWED_EXTERNAL_PREFIX)
-        ) {
-          link.removeAttribute('href');
-          return;
-        }
-        link.setAttribute('rel', 'noopener noreferrer external');
-      } catch {
-        link.removeAttribute('href');
-      }
+    const raw = link.getAttribute('href') || '';
+    if (!window.PortfolioSecurity.isAllowedLink(raw)) {
+      link.removeAttribute('href');
+      return;
+    }
+    if (raw.startsWith('https://') || link.target === '_blank') {
+      link.setAttribute('rel', 'noopener noreferrer external');
     }
   });
 
@@ -126,7 +111,7 @@
   const rawPage = window.location.pathname.split('/').pop() || 'index.html';
   const currentPage = ALLOWED_PAGES.has(rawPage) ? rawPage : 'index.html';
   document.querySelectorAll('.nav-links a, .mobile-nav a').forEach((link) => {
-    if (link.getAttribute('href') === currentPage) link.setAttribute('aria-current', 'page');
+    if (link.getAttribute('href') === currentPage || (['markets.html', 'feedback.html', 'teams.html', 'inventory.html'].includes(currentPage) && link.getAttribute('href') === 'business.html')) link.setAttribute('aria-current', 'page');
   });
 
   const year = new Date().getFullYear();

@@ -3,13 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; child-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; child-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; script-src-attr 'none'; style-src-attr 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="description" content="International experience, career interests and an illustrative inventory scenario in the portfolio of Alice P.">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
-  <title>Business &amp; management interests | Alice P.</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <title>Global Business &amp; Technology | Alice P.</title>
+  <link rel="stylesheet" href="style.css?v=5" integrity="sha384-oMsx2NAifMS1ySza1i4QwEUjSZeYJrPk7c3TFgz8NbfkovKkgOCDjcIPAE3OMfCe">
+  <script src="security.js?v=5" integrity="sha384-98DtXyVvKOLrmdnp2f2fxw+8Y6WhkqpSPSexh53WOKi90TVh8PJn5NxDFdMKKpwd" defer></script>
+  <script src="script.js?v=5" integrity="sha384-2uEzzxN6MKDpLImq0GY4XwpBvDc3wPkWQYzKV7rXgyltm8vt57ALaQGu5P/cnvRk" defer></script>
+  <link rel="stylesheet" href="lab.css?v=5" integrity="sha384-Lwx+Volbplojjc62kfvetzhu1OJrJUzZXoD+Y88xK81jYIIvjNJQOn3tY5eZcn0/">
 </head>
 <body class="page-business">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -17,7 +19,7 @@
     <nav class="container nav" aria-label="Main navigation">
       <a class="logo" href="index.html" aria-label="Alice P. home"><span class="logo-mark" aria-hidden="true">AP</span><span>Alice P.</span></a>
       <ul class="nav-links">
-        <li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="about.html">About</a></li><li><a href="business.html">Business interests</a></li><li><a href="https://github.com/Alcije" target="_blank" rel="noopener noreferrer external">GitHub</a></li>
+        <li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="about.html">About</a></li><li><a href="business.html">Global business</a></li><li><a href="https://github.com/Alcije" target="_blank" rel="noopener noreferrer external">GitHub</a></li>
       </ul>
       <div class="nav-controls">
         <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
@@ -28,16 +30,16 @@
       </div>
     </nav>
     <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden>
-      <a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="business.html">Business interests</a><a href="https://github.com/Alcije" target="_blank" rel="noopener noreferrer external">GitHub</a>
+      <a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="business.html">Global business</a><a href="https://github.com/Alcije" target="_blank" rel="noopener noreferrer external">GitHub</a>
     </nav>
   </header>
 
   <main id="main-content" class="container page-main business-main">
     <header class="page-heading business-heading reveal">
-      <p class="eyebrow">Business &amp; management interests</p>
-      <h1>International experience and career interests.</h1>
+      <p class="eyebrow">Global business &amp; technology</p>
+      <h1>International experience. Practical technology.</h1>
       <p>I am a student developer at 42 Paris with experience in customer service, teaching and studying abroad. My career interests include international management and project management.</p>
-      <div class="actions"><a class="button primary" href="#retail-case">Explore the inventory simulator</a><a class="button secondary" href="about.html">More about me</a></div>
+      <div class="actions"><a class="button primary" href="#business-tools">Explore the tools</a><a class="button secondary" href="about.html">More about me</a></div>
     </header>
     <section class="business-section reveal" aria-labelledby="experience-title">
       <p class="eyebrow">Education and experience</p><h2 id="experience-title">My background beyond programming.</h2>
@@ -61,26 +63,15 @@
       <div><p class="eyebrow">Career interests</p><h2 id="motivation-title">People, operations and technology.</h2></div>
       <div><p>International management and project management are areas I would like to explore. My background in customer service and technology provides a starting point for learning about business operations and customer experience.</p><p>Topics I would like to explore include how teams coordinate work, how organisations respond to customer needs, and how information can support everyday decisions.</p></div>
     </section>
-    <section class="business-section retail-case" id="retail-case" aria-labelledby="case-title">
-      <div class="case-heading"><p class="eyebrow">Illustrative business scenario</p><h2 id="case-title">Inventory and demand simulator</h2><p>An interactive example of inventory planning: an organisation needs to balance available stock, a planned delivery and expected demand. Adjust the inputs to see how they affect availability and remaining inventory. This is a separate, AI-assisted portfolio demonstration, not an independently developed personal project.</p></div>
-      <div class="case-shell">
-        <div class="case-inputs">
-          <h3>Set the scenario</h3><p class="case-muted">Illustrative inputs, in units</p>
-          <div class="range-field"><label for="stock">Current stock <output id="stock-value" for="stock">90</output></label><input id="stock" type="range" min="0" max="200" step="5" value="90"></div>
-          <div class="range-field"><label for="delivery">Planned delivery <output id="delivery-value" for="delivery">20</output></label><input id="delivery" type="range" min="0" max="150" step="5" value="20"></div>
-          <div class="range-field"><label for="demand">Expected demand <output id="demand-value" for="demand">140</output></label><input id="demand" type="range" min="0" max="250" step="5" value="140"></div>
-          <button type="button" class="button secondary case-reset" id="case-reset">Reset scenario</button>
-          <noscript><p class="case-muted">Enable JavaScript to change the example values and recalculate results.</p></noscript>
-        </div>
-        <div class="case-results" aria-live="polite" aria-atomic="true">
-          <h3>Estimated outcome</h3>
-          <div class="metric-grid"><div><span>Demand covered</span><strong id="coverage">79%</strong></div><div><span>Unmet demand</span><strong id="shortage">30</strong><small>units</small></div><div><span>Remaining stock</span><strong id="remaining">0</strong><small>units</small></div></div>
-          <label class="coverage-label" for="coverage-bar">Demand coverage</label><progress id="coverage-bar" max="100" value="78.5714">79%</progress>
-          <div class="case-insight"><strong id="case-status">Potential stock shortage</strong><p id="case-advice">Review whether 30 additional units can be supplied before demand occurs. Check delivery timing and availability by product before making a decision.</p></div>
-        </div>
+    <section class="business-section" id="business-tools" aria-labelledby="tools-title">
+      <p class="eyebrow">Interactive learning lab</p><h2 id="tools-title">Four tools, four business questions.</h2>
+      <p class="lab-note">These AI-assisted educational prototypes are separate from my independently developed projects. They are not professional consulting work or affiliated with any company. Each tool explains its data and limitations.</p>
+      <div class="business-grid lab-grid">
+        <article class="business-card"><span class="card-index">01 / International markets</span><h3>Global Market Explorer</h3><p>Compare population, GDP, growth and inflation in France, Japan and Singapore using a dated World Bank dataset.</p><a class="text-link" href="markets.html">Explore markets →</a></article>
+        <article class="business-card"><span class="card-index">02 / Customer experience</span><h3>Multilingual Customer Insights</h3><p>Analyse sample or pasted feedback across five languages with transparent keyword-based classification.</p><a class="text-link" href="feedback.html">Analyse feedback →</a></article>
+        <article class="business-card"><span class="card-index">03 / Global collaboration</span><h3>Global Team Coordinator</h3><p>Find meeting times across time zones, account for local working hours and plan tasks.</p><a class="text-link" href="teams.html">Coordinate a team →</a></article>
+        <article class="business-card" id="retail-case"><span class="card-index">04 / Operations</span><h3>Retail &amp; Inventory Simulator</h3><p>Compare fictional stores and explore stock coverage, buffers, replenishment and carrying costs.</p><a class="text-link" href="inventory.html">Simulate inventory →</a></article>
       </div>
-      <p class="case-disclaimer">Fictional data for demonstration only. This simplified model assumes delivery arrives before demand and treats all units as interchangeable. It does not account for product variants, lead times, costs or uncertainty. It is not based on or affiliated with any specific company.</p>
-      <div class="business-grid case-followup"><article class="business-card"><h3>Before taking action</h3><p>In a real situation, useful next steps could include checking inventory by product, discussing shortages with the team and verifying delivery timing.</p></article><article class="business-card"><h3>How to evaluate an improvement</h3><p>A possible evaluation approach would be to compare product availability, estimated unmet demand, remaining stock and customer feedback before and after a small pilot.</p></article></div>
     </section>
     <section class="business-section business-end reveal"><p class="eyebrow">Next steps</p><h2>Learn from people. Understand the business. Keep improving.</h2><p>My current studies are in programming. My interest in management is a career direction, and I would like to develop it through practical experience.</p><a class="text-link" href="projects.html">Explore my technical projects <span aria-hidden="true">→</span></a></section>
   </main>

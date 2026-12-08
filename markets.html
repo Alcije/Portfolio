@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; child-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; script-src-attr 'none'; style-src-attr 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="description" content="Compare three economies using public economic indicators. Explore what the figures can and cannot tell us about a market.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>Global Market Explorer | Alice P.</title>
+  <link rel="stylesheet" href="style.css?v=5" integrity="sha384-oMsx2NAifMS1ySza1i4QwEUjSZeYJrPk7c3TFgz8NbfkovKkgOCDjcIPAE3OMfCe">
+  <script src="security.js?v=5" integrity="sha384-98DtXyVvKOLrmdnp2f2fxw+8Y6WhkqpSPSexh53WOKi90TVh8PJn5NxDFdMKKpwd" defer></script>
+  <script src="script.js?v=5" integrity="sha384-2uEzzxN6MKDpLImq0GY4XwpBvDc3wPkWQYzKV7rXgyltm8vt57ALaQGu5P/cnvRk" defer></script>
+  <link rel="stylesheet" href="lab.css?v=5" integrity="sha384-Lwx+Volbplojjc62kfvetzhu1OJrJUzZXoD+Y88xK81jYIIvjNJQOn3tY5eZcn0/">
+  <script src="lab-core.js?v=5" integrity="sha384-Ht0OECu0ZhnHcVy+hkahbA1zGA2jZMB2XMDXFOEApsJTKL/3iS1QeCcia9CBRkME" defer></script>
+  <script src="lab.js?v=5" integrity="sha384-th0L126/nTP2FG1dHzpjGZwSkfowJikV11xn6OurZ0Lpq5z1tMPlJbB5sHoxDzxt" defer></script>
+</head>
+<body class="page-business">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="logo" href="index.html" aria-label="Alice P. home"><span class="logo-mark" aria-hidden="true">AP</span><span>Alice P.</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="about.html">About</a></li><li><a href="business.html">Global business</a></li><li><a href="https://github.com/Alcije" target="_blank" rel="noopener noreferrer external">GitHub</a></li>
+      </ul>
+      <div class="nav-controls">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path></svg>
+        </button>
+        <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+    <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden>
+      <a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="business.html">Global business</a><a href="https://github.com/Alcije" target="_blank" rel="noopener noreferrer external">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container page-main lab-main">
+    <a class="text-link" href="business.html#business-tools">← Global Business &amp; Technology</a>
+    <header class="page-heading lab-heading"><p class="eyebrow">01 / International markets · Educational prototype</p><h1>Global Market Explorer</h1><p>Compare three economies using public economic indicators. Explore what the figures can and cannot tell us about a market.</p><p class="lab-note">AI-assisted demonstration · Not professional experience or a company case study.</p></header>
+    <noscript><p class="lab-note">Enable JavaScript to use the interactive features.</p></noscript>
+    
+<section class="lab-panel" aria-labelledby="market-title"><h2 id="market-title">Country comparison</h2><p class="case-muted">World Bank World Development Indicators · 2025 observations · snapshot checked 8 December 2026. Rounded as published.</p>
+<div class="lab-controls"><label>Indicator<select id="market-metric"><option value="population">Population (people)</option><option value="gdp">GDP (US$ billion)</option><option value="percap">GDP per capita (US$)</option><option value="growth">GDP growth (%)</option><option value="inflation">Consumer price inflation (%)</option></select></label><fieldset><legend>Markets</legend><div class="lab-checks"><label><input type="checkbox" name="market" value="FR" checked> France</label><label><input type="checkbox" name="market" value="JP" checked> Japan</label><label><input type="checkbox" name="market" value="SG" checked> Singapore</label></div></fieldset></div>
+<div id="market-chart" class="lab-bars" aria-live="polite"></div><p id="market-insight" class="lab-note"></p><div class="lab-table-wrap"><table class="lab-table"><caption>2025 indicator snapshot</caption><thead><tr><th>Market</th><th>Population</th><th>GDP (US$ bn)</th><th>GDP/person (US$)</th><th>Growth (%)</th><th>Inflation (%)</th></tr></thead><tbody id="market-table"></tbody></table></div><button class="button secondary" id="market-export" type="button">Download selected data (CSV)</button>
+</section><section class="lab-panel"><h2>Geographic orientation</h2><p class="case-muted">Approximate city positions on a longitude/latitude grid, not national boundaries. Select a city to focus the comparison.</p><svg class="lab-map" viewBox="0 0 720 240" role="img" aria-label="Schematic coordinates of Paris, Tokyo and Singapore"><rect x="1" y="1" width="718" height="238" rx="8" class="map-bg"/><path class="map-grid" d="M0 60H720M0 120H720M0 180H720M180 0V240M360 0V240M540 0V240"/><g class="map-points"><circle cx="365" cy="55" r="7"/><text x="375" y="49">Paris</text><circle cx="639" cy="72" r="7"/><text x="629" y="61" text-anchor="end">Tokyo</text><circle cx="568" cy="118" r="7"/><text x="558" y="139" text-anchor="end">Singapore</text></g></svg><div class="lab-checks"><button type="button" class="button secondary" data-focus-market="FR">Paris / France</button><button type="button" class="button secondary" data-focus-market="JP">Tokyo / Japan</button><button type="button" class="button secondary" data-focus-market="SG">Singapore</button><button type="button" class="button secondary" data-focus-market="all">Show all</button></div></section>
+<section class="lab-panel"><h2>From indicators to questions</h2><div class="business-grid"><article class="business-card"><h3>Market size</h3><p>Population and GDP are useful starting points. What is the actual addressable audience for a particular product?</p></article><article class="business-card"><h3>Affordability</h3><p>GDP per person is not household income or purchasing power parity. Research wages, prices and household budgets separately.</p></article><article class="business-card"><h3>Local context</h3><p>Research local competitors, customer habits, distribution costs, regulation and language before making an expansion decision.</p></article><article class="business-card"><h3>Exchange rates</h3><p>Current-dollar GDP is affected by exchange rates. This offline snapshot does not contain live FX quotes or forecasts.</p></article></div><p class="lab-note">Sources: <a href="https://data.worldbank.org/?locations=FR-JP">World Bank: France and Japan</a>; <a href="https://data.worldbank.org/?locations=SG">Singapore</a>; <a href="https://data.worldbank.org/?locations=SG-JP">Singapore and Japan GDP</a>. Data may be revised. No market ranking or company-specific recommendation is implied.</p></section>
+  </main>
+  <footer><div class="container footer-inner"><div><strong>Alice P.</strong><p>Student developer at 42 Paris.</p></div><div class="footer-links"><a href="projects.html">Projects</a><a href="https://github.com/Alcije" target="_blank" rel="noopener noreferrer external">GitHub</a></div><p>© <span data-year>2026</span> Alice P.</p></div></footer>
+</body>
+</html>
