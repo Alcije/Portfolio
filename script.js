@@ -12,7 +12,7 @@
     return;
   }
 
-  const ALLOWED_PAGES = new Set(['index.html', 'projects.html', 'about.html']);
+  const ALLOWED_PAGES = new Set(['index.html', 'projects.html', 'about.html', 'business.html']);
   const ALLOWED_EXTERNAL_ORIGIN = 'https://github.com';
   const ALLOWED_EXTERNAL_PREFIX = '/Alcije';
   const THEME_STORAGE_KEY = 'portfolio-theme';
@@ -134,6 +134,53 @@
     document.querySelectorAll('[data-year]').forEach((element) => {
       element.textContent = String(year);
     });
+  }
+
+  const stock = document.getElementById('stock');
+  const delivery = document.getElementById('delivery');
+  const demand = document.getElementById('demand');
+  const reset = document.getElementById('case-reset');
+
+  if (stock && delivery && demand && reset) {
+    const fields = [stock, delivery, demand];
+    const setText = (id, value) => {
+      document.getElementById(id).textContent = String(value);
+    };
+
+    function updateScenario() {
+      fields.forEach((field) => setText(field.id + '-value', field.value));
+      const available = Number(stock.value) + Number(delivery.value);
+      const expected = Number(demand.value);
+      const shortage = Math.max(0, expected - available);
+      const remaining = Math.max(0, available - expected);
+      const coverage = expected === 0 ? 0 : Math.min(100, available / expected * 100);
+      setText('coverage', expected === 0 ? 'N/A' : Math.round(coverage) + '%');
+      setText('shortage', shortage);
+      setText('remaining', remaining);
+      const bar = document.getElementById('coverage-bar');
+      bar.value = coverage;
+      bar.textContent = expected === 0 ? 'Not applicable' : Math.round(coverage) + '%';
+      if (expected === 0) {
+        setText('case-status', 'No demand forecast');
+        setText('case-advice', 'Check the forecast before committing to additional stock. Coverage cannot be calculated when expected demand is zero.');
+      } else if (shortage > 0) {
+        setText('case-status', 'Potential stock shortage');
+        setText('case-advice', `Review whether ${shortage} additional units can be supplied before demand occurs. Check delivery timing and availability by size before making a decision.`);
+      } else if (remaining > 0) {
+        setText('case-status', 'Demand covered with stock remaining');
+        setText('case-advice', `An estimated ${remaining} units would remain. Review demand variability, storage and replenishment needs before changing the delivery plan.`);
+      } else {
+        setText('case-status', 'Supply matches expected demand');
+        setText('case-advice', 'The forecast is covered exactly, with no buffer. Review forecast uncertainty before relying on this plan.');
+      }
+    }
+
+    fields.forEach((field) => field.addEventListener('input', updateScenario));
+    reset.addEventListener('click', () => {
+      fields.forEach((field) => { field.value = field.defaultValue; });
+      updateScenario();
+    });
+    updateScenario();
   }
 
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

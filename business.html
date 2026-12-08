@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; child-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="International experience, business interests and a retail operations concept by Alice P.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>Business &amp; leadership | Alice P.</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="page-business">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="logo" href="index.html" aria-label="Alice P. home"><span class="logo-mark" aria-hidden="true">AP</span><span>Alice P.</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="about.html">About</a></li><li><a href="business.html">Business &amp; leadership</a></li><li><a href="https://github.com/Alcije" target="_blank" rel="noopener noreferrer external">GitHub</a></li>
+      </ul>
+      <div class="nav-controls">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path></svg>
+        </button>
+        <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+    <nav class="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden>
+      <a href="index.html">Home</a><a href="projects.html">Projects</a><a href="about.html">About</a><a href="business.html">Business &amp; leadership</a><a href="https://github.com/Alcije" target="_blank" rel="noopener noreferrer external">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container page-main business-main">
+    <header class="page-heading business-heading reveal">
+      <p class="eyebrow">Business &amp; leadership</p>
+      <h1>Different perspectives. Better solutions.</h1>
+      <p>My goal is to grow into a role where I can connect people, technology and business. I am particularly interested in international retail, where everyday customer needs meet complex operational decisions.</p>
+      <div class="actions"><a class="button primary" href="#retail-case">Try the retail concept</a><a class="button secondary" href="about.html">More about me</a></div>
+    </header>
+    <section class="business-section reveal" aria-labelledby="experience-title">
+      <p class="eyebrow">What I bring</p><h2 id="experience-title">Experience beyond the classroom.</h2>
+      <div class="business-grid">
+        <article class="business-card"><span class="card-index">01 / International</span><h3>Living and studying in Japan</h3><p>Studying Japanese at Kudan Institute in Tokyo in 2025 meant adapting to a different language and daily environment. I learned to be more independent and open to unfamiliar ways of doing things.</p></article>
+        <article class="business-card"><span class="card-index">02 / Customers</span><h3>Hospitality and service</h3><p>Working in hospitality gave me experience with customer-facing responsibilities. It taught me to pay attention to what people need, stay organised and communicate with colleagues.</p></article>
+        <article class="business-card"><span class="card-index">03 / Communication</span><h3>Teaching French</h3><p>Teaching a language means finding different ways to explain the same idea. It helped me understand the importance of patience, feedback and adjusting my approach.</p></article>
+        <article class="business-card"><span class="card-index">04 / Teamwork</span><h3>Peer learning at 42 Paris</h3><p>Project-based learning encourages me to exchange feedback, break problems down and take responsibility for the quality of my work. I want to develop those habits further in a management setting.</p></article>
+      </div>
+    </section>
+    <section class="business-motivation reveal" aria-labelledby="motivation-title">
+      <div><p class="eyebrow">Why international retail?</p><h2 id="motivation-title">Small details can make a big difference.</h2></div>
+      <div><p>What interests me about companies such as UNIQLO is the relationship between everyday products, customer experience and the work happening behind the scenes. I would like to understand how a global company adapts to local needs while keeping a consistent experience across markets.</p><p>I am especially interested in learning from store teams, understanding operational challenges and turning observations into improvements that are useful for both customers and employees.</p></div>
+    </section>
+    <section class="business-section retail-case" id="retail-case" aria-labelledby="case-title">
+      <div class="case-heading"><p class="eyebrow">Independent retail concept</p><h2 id="case-title">Can customers find the product they need?</h2><p>A simple scenario: a store needs to balance available stock, a planned delivery and expected weekly demand. This interactive example explores the trade-off between product availability and remaining inventory.</p></div>
+      <div class="case-shell">
+        <div class="case-inputs">
+          <h3>Set the scenario</h3><p class="case-muted">Illustrative inputs, in units</p>
+          <div class="range-field"><label for="stock">Current stock <output id="stock-value" for="stock">90</output></label><input id="stock" type="range" min="0" max="200" step="5" value="90"></div>
+          <div class="range-field"><label for="delivery">Planned delivery <output id="delivery-value" for="delivery">20</output></label><input id="delivery" type="range" min="0" max="150" step="5" value="20"></div>
+          <div class="range-field"><label for="demand">Expected demand <output id="demand-value" for="demand">140</output></label><input id="demand" type="range" min="0" max="250" step="5" value="140"></div>
+          <button type="button" class="button secondary case-reset" id="case-reset">Reset scenario</button>
+          <noscript><p class="case-muted">Enable JavaScript to change the example values and recalculate results.</p></noscript>
+        </div>
+        <div class="case-results" aria-live="polite" aria-atomic="true">
+          <h3>Estimated outcome</h3>
+          <div class="metric-grid"><div><span>Demand covered</span><strong id="coverage">79%</strong></div><div><span>Unmet demand</span><strong id="shortage">30</strong><small>units</small></div><div><span>Remaining stock</span><strong id="remaining">0</strong><small>units</small></div></div>
+          <label class="coverage-label" for="coverage-bar">Demand coverage</label><progress id="coverage-bar" max="100" value="78.5714">79%</progress>
+          <div class="case-insight"><strong id="case-status">Potential stock shortage</strong><p id="case-advice">Review whether 30 additional units can be supplied before demand occurs. Check delivery timing and availability by size before making a decision.</p></div>
+        </div>
+      </div>
+      <p class="case-disclaimer">Fictional data for demonstration only. This simplified model assumes delivery arrives before demand and treats all units as interchangeable. It does not account for sizes, colours, lead times, costs or uncertainty. It is not affiliated with UNIQLO or Fast Retailing.</p>
+      <div class="business-grid case-followup"><article class="business-card"><h3>Before taking action</h3><p>I would ask store colleagues where shortages occur, check sales patterns by size and verify delivery timing rather than relying on one aggregate number.</p></article><article class="business-card"><h3>How to evaluate an improvement</h3><p>Track product availability, unmet demand estimates, remaining stock and customer feedback during a small pilot. Compare results with a baseline before expanding.</p></article></div>
+    </section>
+    <section class="business-section business-end reveal"><p class="eyebrow">Next steps</p><h2>Learn from people. Understand the business. Keep improving.</h2><p>I want to grow through hands-on experience, international collaboration and feedback, while using my technical background to contribute to practical solutions.</p><a class="text-link" href="projects.html">Explore my technical projects <span aria-hidden="true">→</span></a></section>
+  </main>
+
+  <footer><div class="container footer-inner"><div><strong>Alice P.</strong><p>42 Paris student · Technology &amp; international business.</p></div><div class="footer-links"><a href="projects.html">Projects</a><a href="https://github.com/Alcije" target="_blank" rel="noopener noreferrer external">GitHub</a></div><p>© <span data-year>2026</span> Alice P.</p></div></footer>
+</body>
+</html>
